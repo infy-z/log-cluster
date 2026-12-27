@@ -1,0 +1,18 @@
+2026-12-27T10:01:00Z ERROR db connection refused host 10.0.0.1 retry 1
+2026-12-27T10:02:00Z ERROR db connection refused host 10.0.0.2 retry 2
+2026-12-27T10:03:00Z ERROR db connection refused host 10.0.0.3 retry 3
+2026-12-27T10:04:00Z ERROR db connection refused host 10.0.0.4 retry 4
+2026-12-27T10:05:00Z ERROR db connection refused host 10.0.0.5 retry 5
+2026-12-27T10:06:00Z ERROR db connection refused host 10.0.0.6 retry 6
+2026-12-27T10:07:00Z ERROR db connection refused host 10.0.0.7 retry 7
+2026-12-27T10:08:00Z ERROR db connection refused host 10.0.0.8 retry 8
+2026-12-27T10:11:00Z WARN slow query took 937ms on /var/log/app/worker-1.log
+2026-12-27T10:12:00Z WARN slow query took 1074ms on /var/log/app/worker-2.log
+2026-12-27T10:13:00Z WARN slow query took 1211ms on /var/log/app/worker-3.log
+2026-12-27T10:14:00Z WARN slow query took 1348ms on /var/log/app/worker-4.log
+2026-12-27T10:15:00Z WARN slow query took 1485ms on /var/log/app/worker-5.log
+{"timestamp": "2026-12-27T10:21:00Z", "level": "error", "message": "payment gateway timeout after 21s for order 1001"}
+{"timestamp": "2026-12-27T10:22:00Z", "level": "error", "message": "payment gateway timeout after 22s for order 1002"}
+{"timestamp": "2026-12-27T10:23:00Z", "level": "error", "message": "payment gateway timeout after 23s for order 1003"}
+2026-12-27T10:30:00Z INFO startup complete
+2026-12-27T10:31:00Z INFO health check ok

@@ -1,0 +1,66 @@
+{
+  "total_lines": 18,
+  "cluster_count": 5,
+  "clusters": [
+    {
+      "fingerprint": "59d51a1559f6",
+      "signature": "db connection refused host <ip> retry <n>",
+      "count": 8,
+      "severity": "ERROR",
+      "severities": {
+        "ERROR": 8
+      },
+      "first_seen": "2026-12-27T10:01:00Z",
+      "last_seen": "2026-12-27T10:08:00Z",
+      "sample": "2026-12-27T10:01:00Z ERROR db connection refused host 10.0.0.1 retry 1"
+    },
+    {
+      "fingerprint": "363a814c6c78",
+      "signature": "slow query took <n>ms on <path>",
+      "count": 5,
+      "severity": "WARN",
+      "severities": {
+        "WARN": 5
+      },
+      "first_seen": "2026-12-27T10:11:00Z",
+      "last_seen": "2026-12-27T10:15:00Z",
+      "sample": "2026-12-27T10:11:00Z WARN slow query took 937ms on /var/log/app/worker-1.log"
+    },
+    {
+      "fingerprint": "4c01a8f960c8",
+      "signature": "payment gateway timeout after <n>s for order <n>",
+      "count": 3,
+      "severity": "ERROR",
+      "severities": {
+        "ERROR": 3
+      },
+      "first_seen": "2026-12-27T10:21:00Z",
+      "last_seen": "2026-12-27T10:23:00Z",
+      "sample": "{\"timestamp\": \"2026-12-27T10:21:00Z\", \"level\": \"error\", \"message\": \"payment gateway timeout after 21s for order 1001\"}"
+    },
+    {
+      "fingerprint": "22fd52fa7472",
+      "signature": "health check ok",
+      "count": 1,
+      "severity": "INFO",
+      "severities": {
+        "INFO": 1
+      },
+      "first_seen": "2026-12-27T10:31:00Z",
+      "last_seen": "2026-12-27T10:31:00Z",
+      "sample": "2026-12-27T10:31:00Z INFO health check ok"
+    },
+    {
+      "fingerprint": "02353d19d764",
+      "signature": "startup complete",
+      "count": 1,
+      "severity": "INFO",
+      "severities": {
+        "INFO": 1
+      },
+      "first_seen": "2026-12-27T10:30:00Z",
+      "last_seen": "2026-12-27T10:30:00Z",
+      "sample": "2026-12-27T10:30:00Z INFO startup complete"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-cluster"
+version = "0.1.0"
+description = "Cluster log/error lines by failure signature: mask variable parts, fingerprint, group repeats. Zero dependencies, no API keys."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Md Zahid" }]
+keywords = ["logging", "clustering", "debugging", "observability", "sre"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Logging",
+    "Topic :: Software Development :: Debuggers",
+]
+
+[project.scripts]
+log-cluster = "log_cluster.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/infy-z/log-cluster"
+
+[tool.setuptools.packages.find]
+where = ["src"]
