@@ -22,6 +22,12 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"), "<email>"),
     # URLs
     (re.compile(r"https?://\S+"), "<url>"),
+    # IPv6, bracketed with optional port or bare
+    (re.compile(r"\[(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}\](?::\d+)?"), "<ip>"),
+    (re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{1,4}\b"), "<ip>"),
+    (re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){1,7}:\b"), "<ip>"),
+    # quoted values (names, messages) vary per occurrence
+    (re.compile(r"'[^']*'|\"[^\"]*\""), "<str>"),
     # IPv4 (optional port)
     (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b"), "<ip>"),
     # Windows and Unix paths

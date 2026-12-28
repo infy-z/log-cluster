@@ -29,6 +29,13 @@ class NormaliseTests(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertIn("<path>", a)
 
+    def test_ipv6_and_quoted_values_collapse(self):
+        a = normalise("ERROR connect [2001:db8::1]:5432 for user 'alice smith' denied")
+        b = normalise('ERROR connect [fe80::1ff:fe23:4567]:6432 for user "bob jones" denied')
+        self.assertEqual(a, b)
+        self.assertIn("<ip>", a)
+        self.assertIn("<str>", a)
+
     def test_different_errors_stay_different(self):
         self.assertNotEqual(
             normalise("ERROR database connection refused"),

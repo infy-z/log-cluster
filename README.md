@@ -2,7 +2,7 @@
 
 Thousands of log lines usually mean a handful of distinct failures repeated.
 **log-cluster** masks the variable parts of each line (timestamps, UUIDs,
-IPs, emails, paths, hex, numbers), fingerprints the remaining signature, and
+IPs (v4/v6), emails, quoted values, paths, hex, numbers), fingerprints the remaining signature, and
 groups repeats with counts, severity, first/last seen, and a representative
 sample — so you read 5 failures, not 5,000 lines.
 
@@ -69,7 +69,7 @@ for c in result.clusters:
 ## Development
 
 ```bash
-python -m unittest discover -s tests -v   # 17 tests
+python -m unittest discover -s tests -v   # 18 tests
 ```
 
 CI runs the test suite and a CLI smoke test on Python 3.10–3.12.
