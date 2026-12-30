@@ -36,8 +36,11 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
     # hex literals and long hex blobs (hashes, tokens)
     (re.compile(r"\b0x[0-9a-fA-F]+\b"), "<hex>"),
     (re.compile(r"\b[0-9a-fA-F]{16,}\b"), "<hex>"),
-    # numbers, with optional decimal / unit suffix kept out of the mask
-    (re.compile(r"\b\d+(?:\.\d+)?"), "<n>"),
+    # numbers: signed, comma-grouped, decimal or scientific notation.
+    # The sign is part of the value, so delta=-42 and delta=17 are the
+    # same failure; a unit suffix (ms, C) stays outside the mask.
+    (re.compile(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:[eE][+-]?\d+)?"
+                r"|(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?"), "<n>"),
 ]
 
 _WS = re.compile(r"\s+")

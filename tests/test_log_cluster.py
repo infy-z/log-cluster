@@ -36,6 +36,16 @@ class NormaliseTests(unittest.TestCase):
         self.assertIn("<ip>", a)
         self.assertIn("<str>", a)
 
+    def test_signed_scientific_and_grouped_numbers_collapse(self):
+        pairs = [
+            ("WARN delta=-42 rows", "WARN delta=17 rows"),
+            ("WARN temp -5C rising", "WARN temp 31C rising"),
+            ("ERROR took 1.2e3 ms", "ERROR took 5e2 ms"),
+            ("INFO scanned 1,000 rows", "INFO scanned 250 rows"),
+        ]
+        for a, b in pairs:
+            self.assertEqual(normalise(a), normalise(b), (a, b))
+
     def test_different_errors_stay_different(self):
         self.assertNotEqual(
             normalise("ERROR database connection refused"),

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "log-cluster"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cluster log/error lines by failure signature: mask variable parts, fingerprint, group repeats. Zero dependencies, no API keys."
 readme = "README.md"
 license = { text = "MIT" }
