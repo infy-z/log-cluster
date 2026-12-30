@@ -29,6 +29,10 @@ log-cluster cluster app.log --out report.md --json report.json
 cat app.log | log-cluster cluster - --min-count 2
 ```
 
+Terminal output is light green — Doom green — when you run it in a
+terminal. Piped output and report files stay plain, `NO_COLOR` is
+respected, and `--color always|never` overrides either way.
+
 Input can be plain text, JSONL (`message`/`msg`/`event`, `level`/`severity`,
 `timestamp`/`time`/`ts`), or a mix of both — the same failure in text and
 JSONL form clusters together. Severity (`TRACE`…`CRITICAL`) is extracted per
@@ -69,7 +73,7 @@ for c in result.clusters:
 ## Development
 
 ```bash
-python -m unittest discover -s tests -v   # 18 tests
+python -m unittest discover -s tests -v   # 23 tests
 ```
 
 CI runs the test suite and a CLI smoke test on Python 3.10–3.12.

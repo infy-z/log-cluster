@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from log_cluster import cluster_lines, fingerprint, normalise, parse_line
-from log_cluster.cli import main
+from log_cluster.cli import GREEN, RESET, _use_color, main
 from log_cluster.report import render_json, render_markdown
 
 
@@ -151,6 +151,59 @@ class CliTests(unittest.TestCase):
 
     def test_missing_file_is_error_exit_1(self):
         self.assertEqual(main(["cluster", "/nonexistent/nope.log"]), 1)
+
+    def _run_summarise(self, extra):
+        import contextlib
+        import io
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "app.log"
+            src.write_text("\n".join(ClusterTests.LINES), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = main(["summarise", str(src), "--top", "2", *extra])
+            return code, buf.getvalue()
+
+    def test_color_always_is_light_green(self):
+        code, out = self._run_summarise(["--color", "always"])
+        self.assertEqual(code, 0)
+        self.assertIn(GREEN, out)
+        self.assertIn(RESET, out)
+        self.assertEqual(GREEN, "\033[92m")
+
+    def test_color_never_and_auto_pipe_are_plain(self):
+        for extra in (["--color", "never"], []):
+            code, out = self._run_summarise(extra)
+            self.assertEqual(code, 0)
+            self.assertNotIn("\033[", out)
+
+    def test_no_color_env_disables_auto(self):
+        import os
+        from unittest import mock
+
+        class FakeTTY:
+            def isatty(self):
+                return True
+
+        with mock.patch.dict(os.environ, {"NO_COLOR": "1"}):
+            self.assertFalse(_use_color("auto", FakeTTY()))
+            self.assertTrue(_use_color("always", FakeTTY()))
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(_use_color("auto", FakeTTY()))
+            self.assertFalse(_use_color("never", FakeTTY()))
+
+    def test_report_files_stay_uncoloured(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "app.log"
+            src.write_text("\n".join(ClusterTests.LINES), encoding="utf-8")
+            out = Path(tmp) / "report.md"
+            js = Path(tmp) / "report.json"
+            code = main(["cluster", str(src), "--out", str(out),
+                         "--json", str(js), "--color", "always"])
+            self.assertEqual(code, 0)
+            self.assertNotIn("\033[", out.read_text(encoding="utf-8"))
+            self.assertNotIn("\033[", js.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
